@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net;
-using System.Net.Http;
+﻿using System.Collections.Generic;
 using System.Web.Http;
 using KodeNamesBackend.Models;
 using KodeNamesBackend.Interfaces;
@@ -22,7 +18,7 @@ namespace KnDSessionBackend.Controllers
         }
 
         /// <summary>
-        /// Creates a new session provided the Game Board.
+        /// Creates a new session using the provided the GameBoard.
         /// </summary>
         /// <param name="board"></param>
         /// <returns></returns>

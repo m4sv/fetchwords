@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-
-namespace KodeNamesBackend.Models
+﻿namespace KodeNamesBackend.Models
 {
     public class DataResponse<T>
     {

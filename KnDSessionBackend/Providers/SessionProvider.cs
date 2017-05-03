@@ -2,9 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 using KodeNamesBackend.Models;
-using System.Security.Cryptography;
 using System.Configuration;
 
 namespace KodeNamesBackend.Providers
@@ -55,6 +53,7 @@ namespace KodeNamesBackend.Providers
         {
             var session = GetSession(sessionId);
             session.sessionBoard = board;
+            session.lastMoveTime = DateTime.UtcNow;
             return session;
         }
 
