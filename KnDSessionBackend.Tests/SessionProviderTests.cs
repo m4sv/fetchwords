@@ -5,6 +5,7 @@ using KodeNamesBackend.Providers;
 using KodeNamesBackend.Models;
 using System.Linq;
 using System.Configuration;
+using System.Threading;
 
 namespace KodeNamesBackend.Tests
 {
@@ -57,14 +58,19 @@ namespace KodeNamesBackend.Tests
         {
             var move = 9;
             var session = _sessionProvider.CreateSession(dummyBoard);
+            var oldlastMoveTime = session.lastMoveTime;
             var boardMove = new GameBoard(session.sessionBoard);
             
             boardMove.revealedCards.Add(move);
             var resultSession = _sessionProvider.PerformMove(session.sessionId, boardMove);
+            
+            Thread.Sleep(2000); // sleep for 2 seconds for timer update check.
+
             var retrievedSession = _sessionProvider.GetSession(session.sessionId);
 
             Assert.AreEqual(resultSession, retrievedSession, "Returned session is not the same as the stored session.");
             Assert.IsTrue(retrievedSession.sessionBoard.revealedCards.Contains(move), "revealedCards does not contain added card.");
+            Assert.AreNotEqual(oldlastMoveTime, resultSession.lastMoveTime, "The value of lastMoveTime is not being changed during performSession.");
         }
 
         [TestMethod]
@@ -81,6 +87,14 @@ namespace KodeNamesBackend.Tests
             var hopefullyEmptySession = _sessionProvider.GetSession(createdSession.sessionId);
 
             Assert.IsNull(hopefullyEmptySession, "Old session was not deleted.");
+        }
+
+        [TestMethod]
+        public void DestroyOldSessions_TimeoutCheck()
+        {
+            int timeout = 0;
+            int.TryParse(ConfigurationManager.AppSettings["sessionTimeout"], out timeout);
+            Assert.IsTrue(timeout > 0, "sessionTimeout variable is 0 or missing in app.config.");
         }
     }
 }
