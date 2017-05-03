@@ -12,8 +12,6 @@ namespace KnDSessionBackend.Controllers
         List<GameSession> _sessions = null;
         public SessionController()
         {
-            //_sessions = new List<GameSession>();
-            //_context = new SessionProvider(ref _sessions);
             _context = new SessionProvider();
         }
 
