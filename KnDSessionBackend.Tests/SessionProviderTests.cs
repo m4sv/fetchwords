@@ -1,0 +1,86 @@
+﻿using System;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using KodeNamesBackend.Interfaces;
+using KodeNamesBackend.Providers;
+using KodeNamesBackend.Models;
+using System.Linq;
+using System.Configuration;
+
+namespace KodeNamesBackend.Tests
+{
+    [TestClass]
+    public class SessionProviderTests
+    {
+        private readonly ISessionProvider _sessionProvider = null;
+        private GameBoard dummyBoard = null;
+        public SessionProviderTests()
+        {
+            _sessionProvider = new SessionProvider();
+            createDummyBoard();
+        }
+
+        void createDummyBoard()
+        {
+            dummyBoard = new GameBoard()
+            {
+                boardCardLayout = { "card", "card" },
+                boardSeed = "balformax",
+                revealedCards = { 0, 1, 4, 24, 16 },
+            };
+        }
+
+        [TestMethod]
+        public void GetNewSessionId_FunctionalTests()
+        {
+            var acceptableChars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+            var result = _sessionProvider.GetNewSessionId();
+            Assert.IsNotNull(result, "Generated session key is null.");
+            Assert.IsTrue(result.Length == 6, "Generated Session key is not the correct length");
+            foreach(var c in result)
+            {
+                Assert.IsTrue(acceptableChars.Contains(c.ToString()), "Generated character ["+c.ToString()+"] is not a valid character.");
+            }
+        }
+
+        [TestMethod]
+        public void CreateSession_FunctionalTests()
+        {
+            var resultSession = _sessionProvider.CreateSession(dummyBoard);
+            var storedSession = _sessionProvider.GetSession(resultSession.sessionId);
+
+            Assert.IsNotNull(resultSession.sessionId, "Created Session is null");
+            Assert.AreEqual(resultSession, storedSession, "Created session is not the same as the stored session");
+        }
+
+        [TestMethod]
+        public void PerformMove_FunctionalTests()
+        {
+            var move = 9;
+            var session = _sessionProvider.CreateSession(dummyBoard);
+            var boardMove = new GameBoard(session.sessionBoard);
+            
+            boardMove.revealedCards.Add(move);
+            var resultSession = _sessionProvider.PerformMove(session.sessionId, boardMove);
+            var retrievedSession = _sessionProvider.GetSession(session.sessionId);
+
+            Assert.AreEqual(resultSession, retrievedSession, "Returned session is not the same as the stored session.");
+            Assert.IsTrue(retrievedSession.sessionBoard.revealedCards.Contains(move), "revealedCards does not contain added card.");
+        }
+
+        [TestMethod]
+        public void DestroyOldSessions_FunctionalTests()
+        {
+            var createdSession = _sessionProvider.CreateSession(dummyBoard);
+            var sessionReference = SessionProvider._sessions.FirstOrDefault(u => u.sessionId == createdSession.sessionId);
+
+            Assert.IsNotNull(sessionReference, "Newly created session reference was not found.");
+
+            var sessionTimeout = Convert.ToInt32(ConfigurationManager.AppSettings["sessionTimeout"]);
+            sessionReference.lastMoveTime = DateTime.UtcNow.AddHours(-1 * (sessionTimeout+1));
+            _sessionProvider.DestroyOldSessions();
+            var hopefullyEmptySession = _sessionProvider.GetSession(createdSession.sessionId);
+
+            Assert.IsNull(hopefullyEmptySession, "Old session was not deleted.");
+        }
+    }
+}
