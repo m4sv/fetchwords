@@ -9,7 +9,6 @@ namespace KnDSessionBackend.Controllers
     public class SessionController : ApiController
     {
         readonly ISessionProvider _context = null;
-        List<GameSession> _sessions = null;
         public SessionController()
         {
             _context = new SessionProvider();
@@ -50,14 +49,14 @@ namespace KnDSessionBackend.Controllers
         /// Updates the provided session with the provided board.
         /// </summary>
         /// <param name="sessionId"></param>
-        /// <param name="board"></param>
+        /// <param name="revealedCards"></param>
         /// <returns></returns>
         [HttpPost]
-        public IHttpActionResult PerformMove(string sessionId, GameBoard board)
+        public IHttpActionResult PerformMove(string sessionId, List<int> revealedCards)
         {
             var response = new DataResponse<GameSession>()
             {
-                data = _context.PerformMove(sessionId, board)
+                data = _context.PerformMove(sessionId, revealedCards)
             };
             return Json(response);
         }

@@ -49,10 +49,10 @@ namespace KodeNamesBackend.Providers
             return result;
         }
 
-        public GameSession PerformMove(string sessionId, GameBoard board)
+        public GameSession PerformMove(string sessionId, List<int> revealedCards)
         {
             var session = GetSession(sessionId);
-            session.sessionBoard = board;
+            session.sessionBoard.revealedCards = revealedCards;
             session.lastMoveTime = DateTime.UtcNow;
             return session;
         }

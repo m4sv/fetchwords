@@ -60,9 +60,9 @@ namespace KodeNamesBackend.Tests
             var session = _sessionProvider.CreateSession(dummyBoard);
             var oldlastMoveTime = session.lastMoveTime;
             var boardMove = new GameBoard(session.sessionBoard);
-            
             boardMove.revealedCards.Add(move);
-            var resultSession = _sessionProvider.PerformMove(session.sessionId, boardMove);
+
+            var resultSession = _sessionProvider.PerformMove(session.sessionId, boardMove.revealedCards);
             
             Thread.Sleep(2000); // sleep for 2 seconds for timer update check.
 
