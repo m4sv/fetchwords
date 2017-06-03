@@ -32,7 +32,7 @@ namespace KodeNamesBackend.Providers
 
         public GameSession CreateSession(GameBoard board)
         {
-             var result = new GameSession();
+            var result = new GameSession();
             var newSessionId = GetNewSessionId();
             if(GetSession(newSessionId) == null)
             {
@@ -52,8 +52,11 @@ namespace KodeNamesBackend.Providers
         public GameSession PerformMove(string sessionId, List<int> revealedCards)
         {
             var session = GetSession(sessionId);
-            session.sessionBoard.revealedCards = revealedCards;
-            session.lastMoveTime = DateTime.UtcNow;
+            if (session != null)
+            {
+                session.sessionBoard.revealedCards = revealedCards;
+                session.lastMoveTime = DateTime.UtcNow;
+            }
             return session;
         }
 

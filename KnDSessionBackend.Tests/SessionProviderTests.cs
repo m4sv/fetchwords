@@ -6,6 +6,7 @@ using KodeNamesBackend.Models;
 using System.Linq;
 using System.Configuration;
 using System.Threading;
+using System.Collections.Generic;
 
 namespace KodeNamesBackend.Tests
 {
@@ -71,6 +72,13 @@ namespace KodeNamesBackend.Tests
             Assert.AreEqual(resultSession, retrievedSession, "Returned session is not the same as the stored session.");
             Assert.IsTrue(retrievedSession.sessionBoard.revealedCards.Contains(move), "revealedCards does not contain added card.");
             Assert.AreNotEqual(oldlastMoveTime, resultSession.lastMoveTime, "The value of lastMoveTime is not being changed during performSession.");
+        }
+
+        [TestMethod]
+        public void PerformMove_InvalidSessionCheck()
+        {
+            var result = _sessionProvider.PerformMove("NotAnActualSession", new List<int>() { 1, 2, 3 });
+            Assert.IsNull(result, "Unassigned Sessions should return null");
         }
 
         [TestMethod]

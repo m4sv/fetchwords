@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using System.Web.Http;
+﻿using System.Web.Http;
 using KodeNamesBackend.Models;
 using KodeNamesBackend.Interfaces;
 using KodeNamesBackend.Providers;
@@ -46,17 +45,16 @@ namespace KnDSessionBackend.Controllers
             return Json(response);
         }
         /// <summary>
-        /// Updates the provided session with the provided board.
+        /// Updates the revealed cards of the specified session.
         /// </summary>
-        /// <param name="sessionId"></param>
-        /// <param name="revealedCards"></param>
+        /// <param name="move">Contains sessionId as well as the list of the index of all revealed cards.</param>
         /// <returns></returns>
         [HttpPost]
-        public IHttpActionResult PerformMove(string sessionId, List<int> revealedCards)
+        public IHttpActionResult PerformMove(PerformMoveParameters move)
         {
             var response = new DataResponse<GameSession>()
             {
-                data = _context.PerformMove(sessionId, revealedCards)
+                data = _context.PerformMove(move.sessionId, move.revealedCards)
             };
             return Json(response);
         }
