@@ -25,7 +25,6 @@ namespace KodeNamesBackend.Tests
         {
             dummyBoard = new GameBoard()
             {
-                boardCardLayout = { "card", "card" },
                 boardSeed = "balformax",
                 revealedCards = { 0, 1, 4, 24, 16 },
             };
