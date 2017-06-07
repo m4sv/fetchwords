@@ -81,6 +81,19 @@ namespace KodeNamesBackend.Tests
         }
 
         [TestMethod]
+        public void UpdateSeed_FunctionalTests()
+        {
+            var session = new GameSession(_sessionProvider.CreateSession(dummyBoard));
+            Thread.Sleep(2000); // sleep for 2 seconds for timer update check.
+            var result = _sessionProvider.UpdateSeed(session.sessionId, "newseed!");
+
+            Assert.AreNotEqual(result.sessionBoard.boardSeed, session.sessionBoard.boardSeed, "New board seed is not being set by replacement value.");
+            Assert.AreEqual(result.sessionBoard.boardSeed, "newseed!", "New board seed is not being set to the correct value.");
+            Assert.IsTrue(result.sessionBoard.revealedCards.Count == 0, "Revealed cards are not being reset on new seed value.");
+            Assert.IsTrue(result.lastMoveTime > session.lastMoveTime, "Last Move Time is not being updated on new seed value.");
+        }
+
+        [TestMethod]
         public void DestroyOldSessions_FunctionalTests()
         {
             var createdSession = _sessionProvider.CreateSession(dummyBoard);

@@ -60,6 +60,18 @@ namespace KodeNamesBackend.Providers
             return session;
         }
 
+        public GameSession UpdateSeed(string sessionId, string newBoardSeed)
+        {
+            var session = GetSession(sessionId);
+            if(session != null)
+            {
+                session.sessionBoard.revealedCards = new List<int>();
+                session.sessionBoard.boardSeed = newBoardSeed;
+                session.lastMoveTime = DateTime.UtcNow;
+            }
+            return session;
+        }
+
         public void DestroyOldSessions()
         {
             var sessionTimeout = Convert.ToInt32(ConfigurationManager.AppSettings["sessionTimeout"]);

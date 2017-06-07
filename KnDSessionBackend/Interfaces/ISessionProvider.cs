@@ -38,5 +38,14 @@ namespace KodeNamesBackend.Interfaces
         /// <param name="revealedCards"></param>
         /// <returns></returns>
         GameSession PerformMove(string sessionId, List<int> revealedCards);
+        /// <summary>
+        /// Updates the specified sessions gameboard to use a new seed.
+        /// Resets revealed card list.
+        /// </summary>
+        /// <param name="sessionId"></param>
+        /// <param name="newBoardSeed"></param>
+        /// <returns></returns>
+        GameSession UpdateSeed(string sessionId, string newBoardSeed);
+
     }
 }

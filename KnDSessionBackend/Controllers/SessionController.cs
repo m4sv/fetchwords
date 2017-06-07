@@ -58,5 +58,19 @@ namespace KnDSessionBackend.Controllers
             };
             return Json(response);
         }
+        /// <summary>
+        /// Updates the board seed and clears all revealed cards of the specified session.
+        /// </summary>
+        /// <param name="update">Contains sessionId as well as the new board seed.</param>
+        /// <returns></returns>
+        [HttpPost]
+        public IHttpActionResult UpdateSeed(UpdateSeedParameters update)
+        {
+            var response = new DataResponse<GameSession>()
+            {
+                data = _context.UpdateSeed(update.sessionId, update.newSeed)
+            };
+            return Json(response);
+        }
     }
 }

@@ -123,6 +123,7 @@
     <Compile Include="Models\DataResponse.cs" />
     <Compile Include="Models\GameBoard.cs" />
     <Compile Include="Models\GameSession.cs" />
+    <Compile Include="Models\UpdateSeedParameters.cs" />
     <Compile Include="Models\PerformMoveParameters.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Providers\SessionProvider.cs" />
