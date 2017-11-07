@@ -14,5 +14,5 @@ The current version is still being tweaked, but when it's released it will be fo
 
 ### How to set up locally ###
 
-* Pull, restore nuget packages and build
+* Pull, restore nuget packages, and build
 * Set default page to the game's html page
