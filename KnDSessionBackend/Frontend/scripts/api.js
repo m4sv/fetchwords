@@ -3,13 +3,18 @@ function createSession(newBoardSeed, revealedCardIds){
         boardSeed : newBoardSeed,
         revealedCards : revealedCardIds
     };
+    toggleLoadingOverlay();
     $.post('/api/Session/CreateSession', createParams)
     .done(function(response){
         if(response != null && response.success && response.data != null)
         {
             session = response.data.sessionId;
             location.hash = createHashString();
-            $('#txtSessionId').val(session);
+            var shareUrl = document.location.origin + document.location.pathname + "#session=" + session;
+            $('#sessionIDText').text(session);
+            $('#inviteURL').val(shareUrl);
+            $('#inviteURL').text(shareUrl);
+            showInviteFriendsScreen();
             updateBoardFromSession(response.data.sessionBoard);
             getSessionUpdateLoop();
         }
@@ -18,9 +23,11 @@ function createSession(newBoardSeed, revealedCardIds){
             //TODO: throw an error here
             return false;
         }
+        toggleLoadingOverlay();
     })
     .fail(function(){
         alert("Could not create session, unable to connect to server.");
+        toggleLoadingOverlay();
     });
 }
 
@@ -41,6 +48,7 @@ function performMove(sessionId, revealedCardList){
         sessionId: sessionId,
         revealedCards: revealedCardList
     };
+    toggleLoadingOverlay();
     $.post('/api/Session/PerformMove', performParams)
     .done(function(response){
         if(response != null && response.success && response.data != null)
@@ -52,9 +60,11 @@ function performMove(sessionId, revealedCardList){
             //TODO: throw an error here
             return false;
         }
+        toggleLoadingOverlay();
     })
     .fail(function(){
-        alert("Could not perform move, lost connection to server.");   
+        alert("Could not perform move, lost connection to server.");
+        toggleLoadingOverlay();
     });;
 }
 
@@ -64,6 +74,10 @@ function getSession(sessionId){
         if(response != null && response.success && response.data != null)
         {
             updateBoardFromSession(response.data.sessionBoard);
+            var shareUrl = document.location.origin + document.location.pathname + "#session=" + session;
+            $('#sessionIDText').text(session);
+            $('#inviteURL').val(shareUrl);
+            $('#inviteURL').text(shareUrl);
         }
         else
         {
@@ -71,9 +85,11 @@ function getSession(sessionId){
             //TODO: throw an error here
             return false;
         }
+        hideLoadingOverlay();
     })
     .fail(function(){
         clearTimeout(getSessionLoop);
+        hideLoadingOverlay();
     });;
 }
 
@@ -82,6 +98,7 @@ function updateSeed(sessionId, newSeed){
         sessionId: sessionId,
         newSeed: seed
     };
+    toggleLoadingOverlay();
     $.post('/api/Session/UpdateSeed', updateParams)
     .done(function(response){
         if(response != null && response.success && response.data != null)
@@ -95,9 +112,11 @@ function updateSeed(sessionId, newSeed){
             //TODO: throw an error here
             return false;
         }
+        toggleLoadingOverlay();
     })
     .fail(function(){
         alert("Could not update seed, lost connection to server.");
+        toggleLoadingOverlay();
     });;
 
 }

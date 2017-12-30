@@ -1,10 +1,3 @@
-/*
-Notes: 
-'data' is lazily imported from the html
-'seedrandom' is also imported from html. it gives deterministic random #s based on a seed set in fire()
-*/
-
-
 var wordsSelected = [];
 var teams = [];
 var NUMBER_OF_WORDS = 25;
@@ -32,9 +25,11 @@ $(document).ready(function(){
 		seed =''+(Math.floor(Math.random()*1000));
 		location.hash = createHashString();
 		$('#seed').val(seed);
+		showWelcomeScreen();
 	}
 	else{
 		$('#seed').val(seed);
+		showLoadingOverlay();
 	}
 	if(getCookie("darkTheme")!=="true")	{
 		$('#lightTheme').click();
@@ -43,8 +38,9 @@ $(document).ready(function(){
 	fire();
 	resizeGameBoard();
 	getSessionUpdateLoop();
-});
 
+	var clipBoard = new Clipboard('#copyURLBtn');
+});
 
 function getSessionUpdateLoop() {
 	getSessionLoop = setTimeout(function(){
@@ -57,7 +53,8 @@ function getSessionUpdateLoop() {
 }
 
 function createHashString(){
-	var hash = 'seed=' + seed;
+	//var hash = 'seed=' + seed;
+	var hash = '';
 	if(session !== ''){
 		hash += '&session=' + session;
 	}
@@ -68,43 +65,9 @@ function createNewGameSession(){
 	createSession(seed, revealedIds);
 };
 
-function joinGameSession(){
-	session = $('#txtSessionId').val();
-    location.hash = createHashString();
-	getSessionUpdateLoop();
-};
-
-$('.modalOverlay').click(function(){
-	$('.modalOverlay').hide();
-	$('.hamburger').click();
-});
-
-$('.hamburger').click(function(){
-	if(menuIsOpen)	{
-		$('.hamburger').removeClass('is-active');
-		$('#menu').fadeOut(500);
-		$('.modalOverlay').hide();
-		menuIsOpen = false;
-	}
-	else{
-		$('.hamburger').addClass('is-active');
-		$('#menu').fadeIn(500);
-		$('.modalOverlay').show();
-		menuIsOpen = true;
-	}
-});
-
-$('#newBoard').click(function(){
-	var currentSeed = seed;
-	var newSeed = $('#seed').val();
-	if(currentSeed == newSeed) return;
-	if(newSeed === '') {
-		seed =''+(Math.floor(Math.random()*10000000));
-		$('#seed').val(seed);
-	}
-	else{
-		seed = newSeed;
-	}
+function generateNewGameBoard(){
+	seed =''+(Math.floor(Math.random()*10000000));
+	$('#seed').val(seed);
 	if(session){
 		updateSeed(session, seed);
 	}
@@ -112,7 +75,9 @@ $('#newBoard').click(function(){
 		fire();
 		location.hash = createHashString();
 	}
-});
+}
+
+$('#newBoard').click(generateNewGameBoard);
 
 $('.word').hover(function(){},function(){
 	if(menuIsOpen)
@@ -142,7 +107,7 @@ function resizeGameBoard(){
 	var windowHeight = $(window).height();
 	if(windowHeight < 750)
 	{
-		$('.word').css("height",(windowHeight/7));
+		$('.word').css("height","13vh");
 	}
 	else
 	{
