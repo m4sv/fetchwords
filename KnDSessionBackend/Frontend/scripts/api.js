@@ -48,7 +48,6 @@ function performMove(sessionId, revealedCardList){
         sessionId: sessionId,
         revealedCards: revealedCardList
     };
-    toggleLoadingOverlay();
     $.post('/api/Session/PerformMove', performParams)
     .done(function(response){
         if(response != null && response.success && response.data != null)
@@ -60,11 +59,9 @@ function performMove(sessionId, revealedCardList){
             //TODO: throw an error here
             return false;
         }
-        toggleLoadingOverlay();
     })
     .fail(function(){
         alert("Could not perform move, lost connection to server.");
-        toggleLoadingOverlay();
     });;
 }
 

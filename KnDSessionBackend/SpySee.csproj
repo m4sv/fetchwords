@@ -101,6 +101,9 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="codenames.html">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="Frontend\codenames.html" />
     <Content Include="Frontend\scripts\analytics.js" />
     <Content Include="Frontend\scripts\api.js" />
@@ -134,6 +137,7 @@
     <Content Include="packages.config" />
     <Content Include="Frontend\README.md" />
     <Content Include="Frontend\data\data.json" />
+    <None Include="Properties\PublishProfiles\KnD.pubxml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

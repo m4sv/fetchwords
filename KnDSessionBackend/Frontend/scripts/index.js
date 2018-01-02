@@ -31,10 +31,6 @@ $(document).ready(function(){
 		$('#seed').val(seed);
 		showLoadingOverlay();
 	}
-	if(getCookie("darkTheme")!=="true")	{
-		$('#lightTheme').click();
-		lightThemeChecked = false;
-	}
 	fire();
 	resizeGameBoard();
 	getSessionUpdateLoop();
@@ -49,14 +45,14 @@ function getSessionUpdateLoop() {
 			getSession(session);
 			getSessionUpdateLoop();
 		}
-	}, 2500);
+	}, 500);
 }
 
 function createHashString(){
 	//var hash = 'seed=' + seed;
 	var hash = '';
 	if(session !== ''){
-		hash += '&session=' + session;
+		hash += 'session=' + session;
 	}
 	return hash;
 }
@@ -227,10 +223,22 @@ function sessionClickTile(value){
 		item.css('background-color', teams[value]);
 		item.attr('data-color',teams[value]);
 		item.addClass('chosen');
+		if(teams[value] == COLOR_BLACK) {
+			item.css('color','white')
+		}
 	} else {
 		//spymaster mode
-		item.css('background-color', COLOR_GREEN);
-		item.attr('data-color',teams[value]);
+	    item.css('background-color', COLOR_GREEN);
+		item.css('color', teams[value]);
+		item.attr('data-color', teams[value]);
+		
+		//fake stroke using text-shadow
+		if(teams[value] != COLOR_BLACK) {
+			item.css('text-shadow', '0px 0px 5px black, 0px 0px 5px black, 0px 0px 5px black, 0px 0px 5px black');
+		}
+		else {
+			item.css('text-shadow', '0px 0px 5px white, 0px 0px 5px white, 0px 0px 5px white, 0px 0px 5px white');
+		}
 	}
 	updateScore()
 	item.css('font-size','16pt');
@@ -251,8 +259,11 @@ function clicked(value) {
 			item.css('background-color', teams[value]);
 			item.attr('data-color',teams[value]);
 			item.addClass('chosen');
-
 		}
+		if(teams[value] == COLOR_BLACK) {
+			item.css('color','white')
+		}
+
 	} else {
 		//spymaster mode
 		if(session === '') {
@@ -320,7 +331,7 @@ function spyMaster() {
 			var item = $(document.getElementById(i));
 			item.css('backgroundColor', teams[i]);
 			if (teams[i] == COLOR_BLACK) {
-				item.css('color', "red !important");
+				item.css('color', "white");
 			}
 			item.addClass('chosen');
 			item.attr('data-color','');
