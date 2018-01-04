@@ -31,6 +31,19 @@ $(document).ready(function(){
 		$('#seed').val(seed);
 		showLoadingOverlay();
 	}
+
+	if(getCookie("darkTheme")!=="true")	{
+		$('#lightTheme').click();
+		lightThemeChecked = false;
+	}
+
+	if(getCookie("confirmClicks")!=="true")	{
+		$('#confirm').removeProp("checked");
+	}
+	else{
+		$('#confirm').prop("checked","checked");
+	}
+
 	fire();
 	resizeGameBoard();
 	getSessionUpdateLoop();
@@ -61,8 +74,25 @@ function createNewGameSession(){
 	createSession(seed, revealedIds);
 };
 
-function generateNewGameBoard(){
-	seed =''+(Math.floor(Math.random()*10000000));
+
+function newBoardClick(){
+	if(!isGameOver()) {
+		createConfirmDialog(
+			"Are you sure?",
+			"This board is still in progress, are you sure you want to generate a new board?", 
+			"Yes", 
+			"No", generateNewGameBoard, null);
+	}
+	else {
+		generateNewGameBoard();
+		hideMenu();
+	}
+}
+
+function generateNewGameBoard(overrideSeed){
+	if(overrideSeed) seed = overrideSeed;
+	else seed =''+(Math.floor(Math.random()*10000000));
+
 	$('#seed').val(seed);
 	if(session){
 		updateSeed(session, seed);
@@ -71,9 +101,22 @@ function generateNewGameBoard(){
 		fire();
 		location.hash = createHashString();
 	}
+	resizeGameBoard();
 }
 
-$('#newBoard').click(generateNewGameBoard);
+function isGameOver(){
+	var redScore = $('#redScore').text();
+	var blueScore = $('#blueScore').text();
+	var blackScore = $('#blackScore').text();
+
+	if(blackScore == 0 || redScore == 0 || blueScore == 0) return true;
+	else return false;
+}
+
+$('#newBoard').click(function(){
+	var overrideSeed = 	$('#seed').val();
+	generateNewGameBoard(overrideSeed);
+});
 
 $('.word').hover(function(){},function(){
 	if(menuIsOpen)
@@ -124,6 +167,15 @@ var updateHashCall;
 
 $('#confirmText').click(function(){
 	$('#confirm').click();
+});
+
+$('#confirm').change(function(){
+	if(this.checked){
+		setCookie("confirmClicks", "true", 10);
+	}
+	else {
+		setCookie("confirmClicks", "false", 10);
+	}
 });
 
 $('#lightThemeText').click(function(){
@@ -244,16 +296,28 @@ function sessionClickTile(value){
 	item.css('font-size','16pt');
 }
 
+$(".clickOffCheck").click(function(){
+	if($('.embiggened').length > 0)	$('.embiggened').removeClass('embiggened')
+});
+
 function clicked(value) {
 	var item = $('#' + value);
 	if (!spyMasterMode) {
 		//guessers mode
 		var word = wordsSelected[value];
 		if (document.getElementById("confirm").checked) {
-			if (window.confirm("Are sure you want to select '" + word + "'?")) {
+			if(item.hasClass("embiggened")){
 				item.css('background-color', teams[value]);
 				item.attr('data-color',teams[value]);
 				item.addClass('chosen');
+				item.removeClass("embiggened");
+			}
+			else{
+				$('.embiggened').removeClass("embiggened");
+				item.addClass("embiggened");
+				setTimeout(() => {
+					item.removeClass("embiggened");
+				}, 4000);
 			}
 		} else {
 			item.css('background-color', teams[value]);

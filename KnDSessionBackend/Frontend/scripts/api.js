@@ -61,10 +61,11 @@ function performMove(sessionId, revealedCardList){
         }
     })
     .fail(function(){
-        alert("Could not perform move, lost connection to server.");
+        connectionFailedModal();
     });;
 }
 
+var sessionRetry = 0;
 function getSession(sessionId){
     $.get('/api/Session/GetSession?sessionId='+sessionId)
     .done(function(response){
@@ -78,14 +79,19 @@ function getSession(sessionId){
         }
         else
         {
-            clearTimeout(getSessionLoop);
-            //TODO: throw an error here
+            sessionRetry++;
+            if(sessionRetry>20) {
+                connectionFailedModal()
+            }
             return false;
         }
         hideLoadingOverlay();
     })
     .fail(function(){
-        clearTimeout(getSessionLoop);
+        sessionRetry++;
+        if(sessionRetry > 20) {
+            connectionFailedModal();
+        }
         hideLoadingOverlay();
     });;
 }
@@ -112,8 +118,19 @@ function updateSeed(sessionId, newSeed){
         toggleLoadingOverlay();
     })
     .fail(function(){
-        alert("Could not update seed, lost connection to server.");
-        toggleLoadingOverlay();
+        connectionFailedModal();
     });;
 
+}
+
+function connectionFailedModal(){
+    createConfirmDialog(
+        "Server connection lost",
+        "Attempt to reconnect or switch to manual mode?",
+        "Reconnect","Manual Mode",
+        function(){
+            clearTimeout(getSessionLoop);
+            location.reload();
+        },
+        manualMode());
 }

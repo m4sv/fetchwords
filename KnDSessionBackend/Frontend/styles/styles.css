@@ -211,6 +211,12 @@ body.light #txtSessionId {
     -ms-transition: background 0.2s linear;
     -o-transition: background 0.2s linear;
     transition: background 0.2s linear;
+    transition: transform .2s ease-in-out;
+    -webkit-transition: transform 0.2s ease-in-out;
+    -moz-transition: transform 0.2s ease-in-out;
+    -ms-transition: transform 0.2s ease-in-out;
+    -o-transition: transform 0.2s ease-in-out;
+
 }
 
 body.light{
@@ -534,13 +540,12 @@ body {
 
 .drawer > .drawerText {
     overflow-x: hidden;
-    overflow-y: hidden;
     position: absolute;
     width: 90%;
     left: 5%;
     right: 5%;
-    bottom: 32%;
-    top: 7vh;
+    bottom: 30%;
+    top: 60px;
 }
 
 .drawer > .sessionButton {
@@ -615,4 +620,70 @@ body.light .closeModalButton {
 body.light .closeModalButton:hover {
     background-color: #bcc2c5;
     color: #222;
+}
+
+
+.confirmModal {
+    position: absolute;
+    left: 30vw;
+    width: 40vw;
+    height: 300px;
+    top: 25vh;
+    z-index: 100000;
+    background-color: #444;
+    border-radius: 20px;
+    box-shadow: 0px 0px 20px black;
+}
+
+.confirmModalTitle {
+    text-align: center;
+    color: #AAA;
+}
+
+.confirmModalText {
+    padding: 20px;
+    margin: 20px;
+    color: white;
+    background-color: #333;
+    border-radius: 20px;
+    text-align: center;
+    height: 90px;
+}
+
+.confirmModalBtn {
+    height: 55px;
+    width: 18vw;
+    padding: 10px;
+    font-weight: 900;
+    border-radius: 15px;
+    background-color: #666;
+    color: #CCC;
+    text-shadow: 0px 0px 10px black;
+    box-shadow: 3px 3px 5px black;
+    border: none;
+    cursor: pointer;
+    position: absolute;
+}
+
+.confirmModalBtn.Left {
+    left: 15px;
+    bottom: 15px;
+}
+
+.confirmModalBtn.Right {
+    right: 15px;
+    bottom: 15px;
+}
+
+.embiggened {
+    transform: scale(1.5,1.5);
+    z-index: 5;
+}
+
+.clickOffCheck {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    bottom: 0px;
+    right: 0px;
 }

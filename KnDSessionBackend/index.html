@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Fetch Words - stop trying to make fetch happen</title>
+  <title>Stop trying to make fetch happen!</title>
   <link rel="stylesheet" href="frontend/styles/styles.css">
   <link rel="stylesheet" href="frontend/styles/hamburgers.css" >
   <link rel="stylesheet" href="frontend/styles/loader.css" >
@@ -17,17 +17,19 @@
 
       <div id="seedBox" style="display:none">
         <button id="newBoard">Go</button>
-        <input type="text" id="seed" placeholder="seed" size="8" title="Board Seed">
+        <input type="text" id="seed" placeholder="seed" size="10" title="Board Seed">
       </div>
       <div id="sessionText">
         <!-- <button id="btnJoinSession" onclick="joinGameSession()">Join</button> !-->
         <!-- <input id="txtSessionId" placeholder="session" title="Session Id"> !-->
       </div>
 
+      <div class="clickOffCheck"></div>
+
       <div id="menu">
-        <button class="menuButton" id="spymaster" onclick="spyMaster()">I AM SPYMASTER</button>
+        <button class="menuButton" id="spymaster" onclick="spyMaster()">I AM FETCHMASTER!</button>
         <input class="menuCheck" type="checkbox" id="confirm">
-        <span class="menuText" id="confirmText">Confirm My Selection</span>
+        <span class="menuText" id="confirmText">Confirm Selection</span>
         <br />
         <input class="menuCheck" type="checkbox" id="lightTheme">
         <span class="menuText" id="lightThemeText">Light Theme</span>
@@ -35,7 +37,7 @@
         <button class="menuButton" id="showWelcome" onclick="showWelcomeScreen()">Create/Join Session</button>
         <br />
         <button class="menuButton" id="showJoinURL" onclick="showInviteFriendsScreen(); showWelcomeScreen();">Show Join URL</button>
-        <button class="menuButton" id="createNewBoard" onclick="generateNewGameBoard()">New Board</button>
+        <button class="menuButton" id="createNewBoard" onclick="newBoardClick()">New Board</button>
       </div>
 
       <center>
@@ -70,8 +72,7 @@
         <div class="drawer" style="margin-left: 27.675vw">
           <h3>Join a Game in Progress</h3>
           <div class="drawerText">
-            <p>Type a valid Session Id into the blank to join a game. <br /><br />
-              If you were given a link to join a game, just click the link or copy-paste the URL into the address bar.</p>
+            <p>Type a valid Session Id into the blank to join a game.</p>
             <input id="txtSessionId" placeholder="Session Id" maxlength="6" title="Session Id">
           </div>
           <button onclick="joinGameSession()" class="sessionButton" style="margin-left: auto; margin-right: auto;">
@@ -84,7 +85,7 @@
             <p>Give them this Session Id: </p>
               <p>
               <b><i>
-                <span id="sessionIDText"></span>
+                <span id="sessionIDText">No session ID found</span>
               </i></b>
               </p>
             <p>or share this URL:</p>
@@ -104,11 +105,18 @@
               Fields will no longer be automatically selected when other people click. <br /><br />
               Choose this mode if you want to play offline.</p>
           </div>
-          <button onclick="closeMenu()" class="sessionButton">PLAY</button>
+          <button onclick="manualMode()" class="sessionButton">PLAY</button>
         </div>
       </div>
     </div>
     <button class="closeModalButton" onclick="hideWelcomeModal()">X</button>
+  </div>
+
+  <div class="confirmModal" style="display:none">
+    <h3 class="confirmModalTitle">Are you sure?</h3>
+    <p class="confirmModalText">D-D-D-DOGS ARE RAD</p>
+    <button class="confirmModalBtn Left">OK</button>
+    <button class="confirmModalBtn Right">CANCEL</button>
   </div>
   <script src="https://code.jquery.com/jquery-3.1.0.min.js"   integrity="sha256-cCueBR6CsyA4/9szpPfrX3s49M9vUU5BgtiJj06wt/s="   crossorigin="anonymous"></script> 
   <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js" crossorigin="anonymous"></script> 

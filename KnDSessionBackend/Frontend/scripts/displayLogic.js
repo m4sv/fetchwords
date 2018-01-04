@@ -12,6 +12,7 @@ function showWelcomeScreen() {
     $('#navigationMenu').fadeIn(500);
     $('.hamburger').removeClass('is-active');
     $('#menu').fadeOut(500);
+    $('#seedBox').fadeOut(500);
     menuIsOpen = false;
 }
 
@@ -61,11 +62,70 @@ function toggleLoadingOverlay(){
 }
 
 function hideLoadingOverlay(){
-    $('.loadingModalOverlay').hide();
-    $('#loadingModal').hide();
+    if(!confirmModalVisible){
+        $('.loadingModalOverlay').hide();
+        $('#loadingModal').hide();
+    }
 }
 
 function showLoadingOverlay(){
     $('.loadingModalOverlay').show();
     $('#loadingModal').show();
+}
+
+var confirmModalVisible = false;
+function createConfirmDialog(titleText, ContentText, LeftBtnText, RightBtnText, ConfirmCallback, CancelCallback){
+    $('.confirmModalTitle').text(titleText);
+    $('.confirmModalText').text(ContentText);
+    
+    if(LeftBtnText != null){
+        $('.confirmModalBtn.Left').text(LeftBtnText);
+    }
+    else {
+        $('.confirmModalBtn.Left').hide();
+    }
+    if(RightBtnText != null) {
+        $('.confirmModalBtn.Right').text(RightBtnText);
+    }
+    else{
+        $('.confirmModalBtn.Right').hide();
+    }
+
+    confirmModalVisible = true;
+    $('.confirmModal').fadeIn(200);
+    $('.loadingModalOverlay').fadeIn(200);
+
+    $('.confirmModalBtn.Left').click(function(){
+        if(ConfirmCallback) { ConfirmCallback(); }
+        $('.confirmModal').fadeOut(200);
+        $('.loadingModalOverlay').fadeOut(200);   
+        hideMenu();
+        confirmModalVisible = false;
+    });
+
+    $('.confirmModalBtn.Right').click(function(){
+        if(CancelCallback) { CancelCallback(); }
+        $('.confirmModal').fadeOut(200);
+        $('.loadingModalOverlay').fadeOut(200);
+        confirmModalVisible = false;
+    });
+}
+
+function hideMenu(){
+    $('.hamburger').removeClass('is-active');
+    $('#menu').fadeOut(500);
+    $('.modalOverlay').hide();
+    menuIsOpen = false;
+}
+
+function toggleSeedBox(){
+    $('#seedBox').toggle("fade", 500);
+}
+
+function manualMode(){
+    toggleSeedBox();
+    closeMenu();
+    clearTimeout(getSessionLoop);
+    location.hash='';
+    session = '';
 }
