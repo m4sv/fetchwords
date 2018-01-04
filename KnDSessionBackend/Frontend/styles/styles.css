@@ -648,6 +648,7 @@ body.light .closeModalButton:hover {
     border-radius: 20px;
     text-align: center;
     height: 90px;
+    font-weight: bold;
 }
 
 .confirmModalBtn {
@@ -686,4 +687,28 @@ body.light .closeModalButton:hover {
     top: 0px;
     bottom: 0px;
     right: 0px;
+}
+
+
+body.light .confirmModal {
+    background-color: #CFD8DC;
+    border: none;
+    color: black !important;
+}
+
+body.light .confirmModalBtn {
+    background-color: #FFF;
+    color: black;
+    text-shadow: 2px 2px 5px #CFD8DC;
+    box-shadow: 3px 3px 5px #888;
+}
+
+body.light .confirmModalTitle {
+    color: black;
+}
+
+body.light .confirmModalText {
+    background-color: #e7f0f5;
+    box-shadow: 3px 3px 5px #888;
+    color: black;
 }

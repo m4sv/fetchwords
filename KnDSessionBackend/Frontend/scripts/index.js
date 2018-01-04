@@ -311,6 +311,9 @@ function clicked(value) {
 				item.attr('data-color',teams[value]);
 				item.addClass('chosen');
 				item.removeClass("embiggened");
+				if(teams[value] == COLOR_BLACK) {
+					item.css('color','white')
+				}
 			}
 			else{
 				$('.embiggened').removeClass("embiggened");
@@ -323,9 +326,9 @@ function clicked(value) {
 			item.css('background-color', teams[value]);
 			item.attr('data-color',teams[value]);
 			item.addClass('chosen');
-		}
-		if(teams[value] == COLOR_BLACK) {
-			item.css('color','white')
+			if(teams[value] == COLOR_BLACK) {
+				item.css('color','white')
+			}
 		}
 
 	} else {
