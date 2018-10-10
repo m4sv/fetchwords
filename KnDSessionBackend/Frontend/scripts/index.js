@@ -32,9 +32,9 @@ $(document).ready(function(){
 		showLoadingOverlay();
 	}
 
-	if(getCookie("darkTheme")!=="true")	{
+	if(getCookie("lightTheme")=="true")	{
 		$('#lightTheme').click();
-		lightThemeChecked = false;
+		lightThemeChecked = true;
 	}
 
 	if(getCookie("confirmClicks")!=="true")	{
@@ -187,12 +187,12 @@ $("#lightTheme").change(function(){
 	if(this.checked){
 		lightThemeChecked = true;
 		$('body').addClass('light');
-		setCookie("darkTheme", "false", 10);
+		setCookie("lightTheme", "true", 10);
 	}
 	else {
 		lightThemeChecked = false;
 		$('.light').removeClass('light');
-		setCookie("darkTheme", "true", 10);
+		setCookie("lightTheme", "false", 10);
 	}
 });
 
