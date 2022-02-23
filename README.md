@@ -1,6 +1,6 @@
 # README #
 
-This is a shared state online Codenames clone hosted at http://www.fetchwords.com.
+This is a shared state online Codenames clone hosted at https://www.fetchwords.com
 
 # Description #
 
