@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace KodeNamesBackend.Models
+namespace FetchWords.Models
 {
     public class GameSession
     {

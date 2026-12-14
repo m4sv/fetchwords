@@ -1,4 +1,4 @@
-﻿namespace KodeNamesBackend.Models
+﻿namespace FetchWords.Models
 {
     public class DataResponse<T>
     {

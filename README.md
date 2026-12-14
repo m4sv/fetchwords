@@ -34,4 +34,7 @@ Here's a short-ish video tutorial on how to play the original boardgame, Codenam
 
 ### How to Set up Code Locally ###
 
-* Pull, restore nuget packages, and build
+* Install the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
+* Run `dotnet run --project FetchWords` (or open `FetchWords.sln` in Visual Studio 2026 and press F5)
+* Browse to http://localhost:55703 (API docs/Swagger UI are at http://localhost:55703/swagger)
+* Run the tests with `dotnet test`

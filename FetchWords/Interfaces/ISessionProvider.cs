@@ -1,11 +1,11 @@
-﻿using KodeNamesBackend.Models;
+﻿using FetchWords.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace KodeNamesBackend.Interfaces
+namespace FetchWords.Interfaces
 {
     public interface ISessionProvider
     {

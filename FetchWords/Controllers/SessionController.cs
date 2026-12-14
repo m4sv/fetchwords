@@ -1,16 +1,21 @@
-﻿using System.Web.Http;
-using KodeNamesBackend.Models;
-using KodeNamesBackend.Interfaces;
-using KodeNamesBackend.Providers;
+﻿using Microsoft.AspNetCore.Mvc;
+using FetchWords.Models;
+using FetchWords.Interfaces;
 
-namespace KnDSessionBackend.Controllers
+namespace FetchWords.Controllers
 {
-    public class SessionController : ApiController
+    // Routes match the old Web API convention route (api/{controller}/{action}) that the frontend calls.
+    // Not an [ApiController]: the frontend posts jQuery form data ($.post), not JSON, so bodies bind with
+    // [FromForm], and binding stays lenient like Web API 2 (no automatic 400 responses).
+    // Without [ApiController], ApiExplorer hides the actions unless opted in, which would leave the OpenAPI doc empty.
+    [Route("api/[controller]/[action]")]
+    [ApiExplorerSettings(IgnoreApi = false)]
+    public class SessionController : ControllerBase
     {
-        readonly ISessionProvider _context = null;
-        public SessionController()
+        readonly ISessionProvider _context;
+        public SessionController(ISessionProvider context)
         {
-            _context = new SessionProvider();
+            _context = context;
         }
 
         /// <summary>
@@ -19,14 +24,13 @@ namespace KnDSessionBackend.Controllers
         /// <param name="board"></param>
         /// <returns></returns>
         [HttpPost]
-        public IHttpActionResult CreateSession(GameBoard board)
+        public ActionResult<DataResponse<GameSession>> CreateSession([FromForm] GameBoard board)
         {
             _context.DestroyOldSessions();
-            var response = new DataResponse<GameSession>()
+            return new DataResponse<GameSession>()
             {
                 data = _context.CreateSession(board)
             };
-            return Json(response);
         }
 
         /// <summary>
@@ -35,14 +39,13 @@ namespace KnDSessionBackend.Controllers
         /// <param name="sessionId"></param>
         /// <returns></returns>
         [HttpGet]
-        public IHttpActionResult GetSession(string sessionId)
+        public ActionResult<DataResponse<GameSession>> GetSession([FromQuery] string sessionId)
         {
             _context.DestroyOldSessions();
-            var response = new DataResponse<GameSession>()
+            return new DataResponse<GameSession>()
             {
                 data = _context.GetSession(sessionId)
             };
-            return Json(response);
         }
         /// <summary>
         /// Updates the revealed cards of the specified session.
@@ -50,13 +53,12 @@ namespace KnDSessionBackend.Controllers
         /// <param name="move">Contains sessionId as well as the list of the index of all revealed cards.</param>
         /// <returns></returns>
         [HttpPost]
-        public IHttpActionResult PerformMove(PerformMoveParameters move)
+        public ActionResult<DataResponse<GameSession>> PerformMove([FromForm] PerformMoveParameters move)
         {
-            var response = new DataResponse<GameSession>()
+            return new DataResponse<GameSession>()
             {
                 data = _context.PerformMove(move.sessionId, move.revealedCards)
             };
-            return Json(response);
         }
         /// <summary>
         /// Updates the board seed and clears all revealed cards of the specified session.
@@ -64,13 +66,12 @@ namespace KnDSessionBackend.Controllers
         /// <param name="update">Contains sessionId as well as the new board seed.</param>
         /// <returns></returns>
         [HttpPost]
-        public IHttpActionResult UpdateSeed(UpdateSeedParameters update)
+        public ActionResult<DataResponse<GameSession>> UpdateSeed([FromForm] UpdateSeedParameters update)
         {
-            var response = new DataResponse<GameSession>()
+            return new DataResponse<GameSession>()
             {
                 data = _context.UpdateSeed(update.sessionId, update.newSeed)
             };
-            return Json(response);
         }
     }
 }
